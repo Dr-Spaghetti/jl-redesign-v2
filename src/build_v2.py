@@ -3,7 +3,8 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"build_v2_head
 from collections import Counter, OrderedDict
 LOGOS=json.load(open(f"{A}/marquee-logos.json"))
 LOGOS={("East Cherokee Veterinary Clinic" if k.startswith("East Chrokee") else k):os.path.splitext(os.path.basename(v))[0] for k,v in LOGOS.items()}
-LOGO_MISMATCH={"Interbeing Health Beverly Hills"}  # live image shows a different brand (Gramercy Surgery Center)
+LOGO_MISMATCH={"Interbeing Health Beverly Hills"}  # no official logo: firm site not found; justifylocal.com image is a different brand
+TEXT_ONLY={"Interbeing Health Beverly Hills","East Cherokee Veterinary Clinic"}  # no usable official logo file; name shown as plain text, no fake mark
 EXTRA={
  "shield":'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
  "camera":'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
@@ -157,7 +158,17 @@ OFFICIAL_TOUR={
  "Jacoby & Meyers":("jacoby-meyers.svg",294,49),
  "John Foy & Associates":("john-foy.svg",300,91),
  "Chisholm Chisholm & Kilpatrick LTD":("cck.svg",273,38),
- "Omega Law Group":("omega-law-group.svg",1877,270),
+ "Omega Law Group":("omega-law-group-white.svg",144,88),
+ "Superior Carpet Cleaning & Air Ducts":("superior-carpet.png",273,48),
+ "Morris Bart":("morris-bart.svg",315,104),
+ "New Frontier Immigration Law":("new-frontier.webp",288,184),
+ "NextLaw - Seattle":("nextlaw.png",414,81),
+ "Schiller & Hamilton":("schiller-hamilton.png",272,84),
+ "Siegfried & Jensen":("siegfried-jensen.png",399,63),
+ "New York Life":("new-york-life.png",152,152),
+ "Sweet James Accident Attorneys":("sweet-james.png",238,74),
+ "TrimBody M.D.":("trimbodymd.svg",299,62),
+ "Laborde Earles Injury Lawyers":("laborde-earles.svg",285,46),
 }
 # Official uncut logos for light case cards: (filename, width, height, slot kind)
 OFFICIAL_CASE={"ol":("omega-law-group.svg",1877,270,"wide"),"hd":("hennessey-digital-mark.svg",249,249,"mark")}
@@ -167,14 +178,16 @@ def tours():
     for n,u in marquee.items():
         official=OFFICIAL_TOUR.get(n)
         logo=LOGOS.get(n)
+        extra=""
         if official:
             fn,w,h=official
             vis=f'<div class="logo-slot"><img src="/assets/img/logos/{fn}" width="{w}" height="{h}" alt="" loading="lazy" decoding="async"></div>'
-        elif n in LOGO_MISMATCH or not logo:
-            vis=f'<span class="noimg" aria-hidden="true">{esc(n[0])}</span>'
+        elif n in TEXT_ONLY or not logo:
+            vis=""  # firm name already in <b>, same type as the tile; no placeholder mark
+            extra=" tour-text"
         else:
             vis=f'<div class="logo-slot"><img src="/assets/img/logos/{logo}.webp" width="160" height="160" alt="" loading="lazy" decoding="async"></div>'
-        out+=f'<li class="tour"><a href="{esc(u)}" rel="noopener" target="_blank">{vis}<b>{esc(n.replace(" - "," · "))}</b><span>{ic2("orbit") if False else ic("orbit")}Open 360° tour<span class="visually-hidden"> on Google Maps (opens in a new tab)</span></span></a></li>'
+        out+=f'<li class="tour{extra}"><a href="{esc(u)}" rel="noopener" target="_blank">{vis}<b>{esc(n.replace(" - "," · "))}</b><span>{ic2("orbit") if False else ic("orbit")}Open 360° tour<span class="visually-hidden"> on Google Maps (opens in a new tab)</span></span></a></li>'
     out+=f'<li class="tour tour-cta"><a href="/request-your-free-gbp-audit/"><span class="noimg" aria-hidden="true">{ARW}</span><b>Your firm next?</b><span>Start with the free audit</span></a></li>'
     return f'<ul class="tours" data-rise data-stagger>{out}</ul>'
 

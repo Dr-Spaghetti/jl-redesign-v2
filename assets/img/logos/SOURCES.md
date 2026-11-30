@@ -1,38 +1,46 @@
-# Client logo sources (v2.1 retip)
+# Client logo sources (v2.1c tour-wall retip)
 
-Official original files, copied byte-for-byte. No recolor, crop, mask, ring, plate, disc, or trace.
+Official original files, copied byte-for-byte from each firm's own website (header, footer, or official asset). No recolor, crop, mask, ring, plate, disc, retrace, or upscale beyond the source resolution. Prefer an official light/white reversed variant when the firm publishes one, because tour tiles are dark; otherwise the official primary.
+
+Wordmarks on the tour wall share one CSS size rule with Bader, Crisp, and Hennessey: `.tour img { max-width: 100%; max-height: 56px; width: auto; height: auto; object-fit: contain }` inside a 148×56 `.logo-slot`.
 
 ## Official uncut files used in this build
 
-| File | Firm | Source | Notes |
-|---|---|---|---|
-| omega-law-group.svg | Omega Law Group | https://www.omegalaw.com/wp-content/themes/omega-rebuild/assets/app/svg/weblogo.svg | True vector (viewBox 1877.33×269.62), collected 2026-10-09 for the calculators logo library. Dark/gold lockup for light backgrounds. sha256 0fdef5f22a3ee12099c6e361e6690eb9c580c12f2d9d3b6b02e073439f8111a1 |
-| hennessey-digital-mark.svg | Hennessey Digital | Inline header SVG from https://hennessey.com/ (viewBox 249.31×249.3). The black square and cyan rule are part of the official mark. | Used on light Our Results case cards. sha256 13fcfbbac87c25048572ec502975506e26f4094fdac2db7abf8ad2edba296481 |
-| hennessey-digital.svg | Hennessey Digital | Footer wordmark from https://hennessey.com/, official client pack 2026-10-18. White variant for dark backgrounds. sha256 c8f3b12b1246a1b2a03c9ce0e4550072db3636261ca789a0935bf682c28be0f2 |
-| bader-law.svg | Bader Law | Footer of https://baderlaw.com/, official client pack 2026-10-18. White variant. Only change from capture: viewBox="0 0 267 46" added so `<img>` can scale; no path/fill/geometry change. sha256 c31394c40070b86135979a6533bc0caf6dc06a58686f651b27d67a979097d574 |
-| cck.svg | Chisholm Chisholm & Kilpatrick | https://cck-law.com/wp-content/uploads/2019/10/CCK-logo-white-capitalized.svg byte-for-byte. sha256 6ae017e00e46921933580bb9bffb5c72826b14a3c8f780d3571c54141c342d9c |
-| crisp.svg | Crisp | https://crisp.co/wp-content/uploads/2024/02/crisp-logowhite.svg byte-for-byte. sha256 de6022ce4c2c11e66f296550efb5425009ca632d5e327757f74cea34c7906d61 |
-| jacoby-meyers.svg | Jacoby & Meyers | https://www.jacobyandmeyers.com/wp-content/uploads/2025/03/logo_white.svg byte-for-byte. sha256 4e4d76e089cfeb02b743cf4dab2a38b69612f705696379b995aff7bca21d47e9 |
-| john-foy.svg | John Foy & Associates | https://www.johnfoy.com/wp-content/themes/john-foy-rebuild/assets/app/img/john-foy-and-associates-logo-white.svg byte-for-byte (377,078 bytes). sha256 e0a426f3dc35dcfb7984f35db7a8e14e9033f1a2843f0da3b10a7874d559dccf |
+| File | Firm | Variant | Source | Notes |
+|---|---|---|---|---|
+| omega-law-group.svg | Omega Law Group | Official dark/gold header wordmark (viewBox 1877.33×269.62) | https://www.omegalaw.com/wp-content/themes/omega-rebuild/assets/app/svg/weblogo.svg | Used on light Our Results case cards only. sha256 0fdef5f22a3ee12099c6e361e6690eb9c580c12f2d9d3b6b02e073439f8111a1 |
+| omega-law-group-white.svg | Omega Law Group | Official light/white lockup from the site footer/form (`logo-footer-form.svg`, viewBox 144×88, embeds a 2119×1298 PNG) | https://www.omegalaw.com/wp-content/themes/omega-rebuild/assets/app/img/logo-footer-form.svg | Used on dark tour tiles. No separate `logo-white` / `weblogo-white` file exists in the theme; this is the light variant Omega publishes. sha256 d2ffb34972f2286118e09a9e6362b2257368cdcf076b779eef438c8aa0bdbe19 |
+| hennessey-digital-mark.svg | Hennessey Digital | Official HD square mark (viewBox 249.31×249.3). The black square and cyan rule are part of the official mark. | Inline header SVG from https://hennessey.com/ | Used on light Our Results case cards. sha256 13fcfbbac87c25048572ec502975506e26f4094fdac2db7abf8ad2edba296481 |
+| hennessey-digital.svg | Hennessey Digital | Official white footer wordmark | Footer of https://hennessey.com/, official client pack 2026-10-18 | Dark tour tiles. sha256 c8f3b12b1246a1b2a03c9ce0e4550072db3636261ca789a0935bf682c28be0f2 |
+| bader-law.svg | Bader Law | Official white footer wordmark | Footer of https://baderlaw.com/, official client pack 2026-10-18 | Only change from capture: viewBox="0 0 267 46" added so `<img>` can scale; no path/fill/geometry change. sha256 c31394c40070b86135979a6533bc0caf6dc06a58686f651b27d67a979097d574 |
+| cck.svg | Chisholm Chisholm & Kilpatrick | Official white wordmark | https://cck-law.com/wp-content/uploads/2019/10/CCK-logo-white-capitalized.svg | sha256 6ae017e00e46921933580bb9bffb5c72826b14a3c8f780d3571c54141c342d9c |
+| crisp.svg | Crisp | Official white wordmark | https://crisp.co/wp-content/uploads/2024/02/crisp-logowhite.svg | sha256 de6022ce4c2c11e66f296550efb5425009ca632d5e327757f74cea34c7906d61 |
+| jacoby-meyers.svg | Jacoby & Meyers | Official white wordmark | https://www.jacobyandmeyers.com/wp-content/uploads/2025/03/logo_white.svg | sha256 4e4d76e089cfeb02b743cf4dab2a38b69612f705696379b995aff7bca21d47e9 |
+| john-foy.svg | John Foy & Associates | Official white wordmark | https://www.johnfoy.com/wp-content/themes/john-foy-rebuild/assets/app/img/john-foy-and-associates-logo-white.svg | sha256 e0a426f3dc35dcfb7984f35db7a8e14e9033f1a2843f0da3b10a7874d559dccf |
+| superior-carpet.png | Superior Carpet Cleaning & Air Ducts | Official white header wordmark, 273×48 PNG | https://superiorcarpetandducts.com/assets/img/Untitled-design-4-d7b75e.png | Header `<img>` alt="Superior Carpet Cleaning & Air Ducts". sha256 2251659a71252cf6fc8ed0c4bf48006473c7d9cad43116b9a51f56ceb7691311 |
+| morris-bart.svg | Morris Bart | Official light SVG (white wordmark + red mark), 315×104 | https://www.morrisbart.com/wp-content/uploads/svg/morris-bart-logo.svg | Official vector from the firm site. Only change: viewBox="0 0 315 104" added so `<img>` can scale; no path/fill/geometry change. A matching raster is at `/wp-content/uploads/2022/06/logo.png`. sha256 be79b60efe29497f04081ce14d3bab450876fab5504e366c2601de9e65702c18 |
+| new-frontier.webp | New Frontier Immigration Law | Official primary header logo, 288×184 WebP (dark ink, transparent) | https://newfrontier.us/wp-content/uploads/2025/05/site-logo.webp | No official light/white variant found on the firm site (guessed white/light paths 404; no SVG/PNG original published). Dark ink on the dark tile is below 3:1 — needs Nick's call (keep official file, or show the firm name in text only). Do not recolor. sha256 369a8467df1147667a2b665ed5b80c1361c168b7efe5a363b4b77d350636fb2a |
+| nextlaw.png | NextLaw · Seattle | Official light wordmark for dark backgrounds (`logo-type-black.png`, 414×81) | https://calldannext.com/wp-content/themes/next-law/assets/app/img/logo-type-black.png | Filename means the lockup for black/dark grounds (white ink). Primary dark-ink file is `logo-type.png` in the same folder. sha256 ecf7ad965d0b3c98581464ee92954b34ebde709440c70b4de4af54e874347a3b |
+| schiller-hamilton.png | Schiller & Hamilton | Official header/schema logo, 272×84 white wordmark | https://schillerhamilton.com/wp-content/uploads/2025/01/logo.png | Guessed `logo-white.png` / `logo.svg` 301 to the homepage and are not real files. sha256 8fb551703c6a67df19da3b294cd606cf74923a8c31b855574f2f81a7a8997071 |
+| siegfried-jensen.png | Siegfried & Jensen | Official white footer wordmark, 399×63 PNG | https://siegfriedandjensen.com/wp-content/themes/siegfriedandjensen-theme/assets/app/img/logo-footer.png | Header primary is `siegfriedandjensen-logo.png` (dark ink) in the same theme folder. sha256 6b44d9d6d1314b0705b9f35f15cf444aa33c8cd6255c184b840ff020d5978799 |
+| new-york-life.png | New York Life | Official square mark, 152×152 PNG (blue field is part of the mark) | https://www.newyorklife.com/assets/icons/logo.png | Header also serves `https://assets.newyorklife.com/is/content/nylAssetsProd/nyl-logo-1` (48×48 SVG of the same mark, with a baked white rect). The 152×152 PNG is the largest official file on newyorklife.com without a Scene7 resize. sha256 24007c44dc32d863feedfef30ce399aab6dc4c6390b6d098abeadcf3ef2310b5 |
+| sweet-james.png | Sweet James Accident Attorneys | Official white lockup (`SJ-logo-Acc-Att-WHITE_logo.png`, 238×74) | https://sweetjames.com/wp-content/uploads/2025/03/SJ-logo-Acc-Att-WHITE_logo.png | Primary color lockup also published: `https://sweetjames.com/wp-content/uploads/2024/02/sweet-james-logo-2-23-24.png` (476×138). sha256 284c88f4abc47fc799dc4a629e13ade2eee5a2afad8de2c065748532a3fe5024 |
+| trimbodymd.svg | TrimBody M.D. | Official primary header SVG (viewBox 299×62, taupe ink) | https://www.trimbodymd.com/assets/logo-trimboy-B-zy5PRQ.svg | No official light/white variant found. Main ink vs the dark tile is under 3:1 — needs Nick's call (keep official file, or show the firm name in text only). Do not recolor. sha256 b2d9bf122f84fdd141f08649b592a3a2c7b907c3fccf70cb1f006ea24844cfe6 |
+| laborde-earles.svg | Laborde Earles Injury Lawyers | Official nav wordmark (viewBox 285×46, gold type + LE mark) | https://www.datocms-assets.com/185522/1765664507-nav-logo.svg | Header logo on https://onmyside.com/. The light rounded square around the LE monogram is part of the official SVG, not an added plate. A vertical lockup is at the same CMS: `logo_vertical.svg`. sha256 01865a1bc1ea78d5bd14b1c1dd7c7feba11f87ffa5743a5b9157193a71d086cd |
 
-The six white wordmarks above match the official client pack documented in jl-hf-v2 `assets/clients/SOURCE.txt` (collected 2026-10-18).
+The six older white wordmarks (Bader, Crisp, Hennessey, Jacoby & Meyers, John Foy, CCK) match the official client pack documented in jl-hf-v2 `assets/clients/SOURCE.txt` (collected 2026-10-18).
 
-## No official uncut source found in this repo or the existing official pack
+## Firms shown as plain text (no official logo file used)
 
-These firms still use the justifylocal.com WP uploads (`*.webp` in this folder, matching `audit/assets2/logos/*.png` at 372×372). Those files are circular-plate derivatives (logo composited onto a disc with a ring), not official original artwork. They are no longer given a CSS circular mask, but the plate is baked into the file. Official uncut originals were not found on disk for:
+- **Interbeing Health Beverly Hills.** interbeinghealth.com and www.interbeinghealth.com return 404; joininterbeing.com did not connect. interbeing.com is a different company (a wine brand). The justifylocal.com image previously used (`the.png`) is Gramercy Surgery Center, not this firm. No official logo from the firm's own website was found. The tile shows the firm name in the same type as the other tiles, with no placeholder mark.
 
-- Superior Carpet Cleaning & Air Ducts (sup.webp)
-- Morris Bart (mb.webp)
-- New Frontier Immigration Law (nf.webp)
-- NextLaw - Seattle (nelaw.webp)
-- Schiller & Hamilton (sc.webp)
-- Siegfried & Jensen (sj.webp)
-- New York Life (newlife.webp)
-- Sweet James Accident Attorneys (SWlogo2.webp)
-- TrimBody M.D. (tmd.webp)
-- East Cherokee Veterinary Clinic (Untitled-3.webp)
-- Laborde Earles Injury Lawyers (lel.webp)
+- **East Cherokee Veterinary Clinic.** The official header lockup is https://eastcherokeevet.com/wp-content/uploads/2025/11/logo_3.webp (1609×805, opaque white canvas, dark ink). Using that file untouched would put a white rectangular plate on the dark tile. Cropping or punching the white canvas would violate the logo rule. The only official transparent file, https://eastcherokeevet.com/wp-content/uploads/2026/04/Untitled-design.png (titled "Logo" in the WP media library), is the black dog-and-cat icon only — no wordmark, and the ink is illegible on the dark tile. No official light wordmark was found. The tile shows the firm name in the same type as the other tiles, with no fake mark.
 
-Interbeing Health Beverly Hills is intentionally shown without a logo (live image is a different brand).
+## Nick's call
 
-The 160×160 `.webp` files are downscaled from the 372×372 plated PNGs. They were not upscaled. The 372 PNGs live in `/workspace/jl-redesign/audit/assets2/logos/` (not previously in the git repo) and are the same plated art.
+- **New Frontier Immigration Law.** Official primary file is in use (no official light variant published). Main ink vs the dark tour tile measured 1.72–2.24:1 (under 3:1). The file was not recolored. Nick can keep the official dark lockup, or switch this tile to the firm name in text only.
+- **TrimBody M.D.** Official primary SVG is in use (no official light variant published). Main taupe ink vs the dark tour tile measured 1.35–1.39:1 (under 3:1). Chromatic difference keeps it faintly readable, but luminance contrast fails the 3:1 bar. The file was not recolored. Nick can keep the official lockup, or switch this tile to the firm name in text only.
+
+## Unused plated derivatives still in this folder
+
+The 160×160 `.webp` files (`sup.webp`, `mb.webp`, `nf.webp`, `nelaw.webp`, `sc.webp`, `sj.webp`, `newlife.webp`, `SWlogo2.webp`, `tmd.webp`, `Untitled-3.webp`, `lel.webp`, and the other matching client webps) are downscaled circular-plate derivatives from justifylocal.com WP uploads. They are no longer referenced by the tour wall or case cards. They were not upscaled. The 372 PNGs live in `/workspace/jl-redesign/audit/assets2/logos/`.

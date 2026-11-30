@@ -1,6 +1,6 @@
 import json, re, os, html, shutil
 from content import *
-ROOT="/workspace/jl-redesign/site-v2"
+ROOT=os.environ.get("V2_ROOT","/workspace/jl-redesign/site-v2")
 A="/workspace/jl-redesign/audit"
 esc=html.escape
 marquee=json.load(open(f"{A}/marquee.json"))

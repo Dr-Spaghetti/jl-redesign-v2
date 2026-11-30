@@ -148,12 +148,32 @@ def quotes_html(card="glass"):
         out+=f'<figure class="quote {card}" data-tilt="6"><div class="qm" aria-hidden="true">“</div><blockquote><p>{esc(q.rstrip("."))}</p></blockquote><figcaption>{who}</figcaption></figure>'
     return f'<div class="quotes" data-rise data-stagger>{out}</div>'
 
+# Official uncut logo files (filename, width, height) for dark tour tiles.
+# Hennessey uses the official white wordmark here; the official HD square mark is used on light case cards.
+OFFICIAL_TOUR={
+ "Bader Law - ATL":("bader-law.svg",267,46),
+ "Crisp":("crisp.svg",1452,561),
+ "Hennessey Digital":("hennessey-digital.svg",290,69),
+ "Jacoby & Meyers":("jacoby-meyers.svg",294,49),
+ "John Foy & Associates":("john-foy.svg",300,91),
+ "Chisholm Chisholm & Kilpatrick LTD":("cck.svg",273,38),
+ "Omega Law Group":("omega-law-group.svg",1877,270),
+}
+# Official uncut logos for light case cards: (filename, width, height, slot kind)
+OFFICIAL_CASE={"ol":("omega-law-group.svg",1877,270,"wide"),"hd":("hennessey-digital-mark.svg",249,249,"mark")}
+
 def tours():
     out=""
     for n,u in marquee.items():
+        official=OFFICIAL_TOUR.get(n)
         logo=LOGOS.get(n)
-        vis=(f'<span class="noimg" aria-hidden="true">{esc(n[0])}</span>' if (n in LOGO_MISMATCH or not logo)
-             else f'<img src="/assets/img/logos/{logo}.webp" width="84" height="84" alt="" loading="lazy" decoding="async">')
+        if official:
+            fn,w,h=official
+            vis=f'<div class="logo-slot"><img src="/assets/img/logos/{fn}" width="{w}" height="{h}" alt="" loading="lazy" decoding="async"></div>'
+        elif n in LOGO_MISMATCH or not logo:
+            vis=f'<span class="noimg" aria-hidden="true">{esc(n[0])}</span>'
+        else:
+            vis=f'<div class="logo-slot"><img src="/assets/img/logos/{logo}.webp" width="160" height="160" alt="" loading="lazy" decoding="async"></div>'
         out+=f'<li class="tour"><a href="{esc(u)}" rel="noopener" target="_blank">{vis}<b>{esc(n.replace(" - "," · "))}</b><span>{ic2("orbit") if False else ic("orbit")}Open 360° tour<span class="visually-hidden"> on Google Maps (opens in a new tab)</span></span></a></li>'
     out+=f'<li class="tour tour-cta"><a href="/request-your-free-gbp-audit/"><span class="noimg" aria-hidden="true">{ARW}</span><b>Your firm next?</b><span>Start with the free audit</span></a></li>'
     return f'<ul class="tours" data-rise data-stagger>{out}</ul>'
@@ -309,7 +329,7 @@ home_body=f'''
 
 <section class="sec bg-teal dark" id="markets" aria-labelledby="excl-h"><div class="wrap">
 <div class="sec-head"><div><span class="kicker">Local exclusivity</span><h2 class="excl-big" id="excl-h" data-split>One industry per market. No exceptions.</h2></div>
-<p class="sub" data-rise>The JustifyLocal Partnership takes only one industry per market, with no exceptions — the same promise as on justifylocal.com. The 360° tour logos on this site are tours we have published, not a roster of exclusive Partnership seats. Filter the map to see the cities in your state.</p></div>
+<p class="sub" data-rise>The JustifyLocal Partnership takes only one industry per market, with no exceptions. The 360° tour logos on this site are tours we have published, not a list of exclusive Partnership seats. Filter the map by state.</p></div>
 {state_map()}
 <div class="ai-grid" data-rise data-stagger>
 <div class="ai-card glass" data-tilt="6">{ic("map")}<b>Google Maps 3-pack</b><p>Categories, reviews, citations, and verified locations.</p></div>
@@ -407,17 +427,24 @@ page("/about/","About Justify Local | Founded by Vincent Crocitto",
 # ================= RESULTS =================
 cut="".join(f'<figure class="quote glass" data-tilt="6"><div class="qm" aria-hidden="true">“</div><blockquote><p>{esc(q)}…</p></blockquote><figcaption><b>{esc(r.split(", ")[1])}</b>{esc(r.split(", ")[0])}</figcaption></figure>' for q,r in QUOTES_CUT)
 vid="".join(f'<figure class="quote glass-l"><div class="vid"><p class="p3">Video endorsement on file. The embed will appear here once a publishable file is approved.</p></div><figcaption><b>{esc(n)}</b>{esc(r)}</figcaption></figure>' for n,r in VIDEO)
-cases=[("Omega Law Group","Google Business Profiles set up for over 20 locations (from their Director of Marketing’s endorsement)","GBP Market Expansion, verification","ol"),
-       ("Sisu Legal","Help avoiding a GBP suspension, on a call over a long holiday weekend (from the owner’s endorsement)","Stay Verified on Google",None),
-       ("Hennessey Digital","Exclusive provider for all of their Google Virtual Tour needs (from their Founder and CEO’s endorsement)","Google 360° Tours","hd")]
-case_html="".join(f'''<article class="stack-card glass-l"><div><span class="idx">Case {k+1:02d}</span><h3>{esc(n)}</h3>{f'<img src="/assets/img/logos/{lg}.webp" alt="" width="96" height="96" style="width:96px;height:96px;border-radius:50%;margin-top:24px" loading="lazy">' if lg else ''}</div>
+cases=[("Omega Law Group","Google Business Profiles set up for over 20 locations","GBP Market Expansion, verification","ol"),
+       ("Sisu Legal","Help avoiding a GBP suspension, on a call over a long holiday weekend","Stay Verified on Google",None),
+       ("Hennessey Digital","Exclusive provider for all of their Google Virtual Tour needs","Google 360° Tours","hd")]
+def case_logo(lg):
+    if not lg: return ""
+    meta=OFFICIAL_CASE.get(lg)
+    if meta:
+        fn,w,h,kind=meta
+        return f'<div class="logo-slot logo-slot-{kind}"><img src="/assets/img/logos/{fn}" alt="" width="{w}" height="{h}" loading="lazy"></div>'
+    return f'<div class="logo-slot logo-slot-mark"><img src="/assets/img/logos/{lg}.webp" alt="" width="160" height="160" loading="lazy"></div>'
+case_html="".join(f'''<article class="stack-card glass-l"><div><span class="idx">Case {k+1:02d}</span><h3>{esc(n)}</h3>{case_logo(lg)}</div>
 <dl><div><dt>What we did</dt><dd>{esc(w)}</dd></div><div><dt>Service</dt><dd>{esc(sv)}</dd></div></dl></article>''' for k,(n,w,sv,lg) in enumerate(cases))
 page("/our-results/","Results and endorsements | Justify Local",
  "Endorsements from CCK Law, Campson Law, Hennessey Digital, Omega Law Group and more, plus 19 client 360° tours you can open on Google Maps.",
  phero([("Home","/"),("Results","/our-results/")],"Built on results, backed by trust","Our track record in numbers, in our partners’ words, and in 360° tours you can open on Google Maps right now.",art="studio-360")+
  f'''<section class="band bg-dusk dark" style="padding-bottom:64px"><div class="wrap stats-wrap" style="margin-top:-60px" data-rise>{stats_band()}</div></section>
 <section class="sec bg-cream light" aria-labelledby="cs-h"><div class="wrap">
-<div class="sec-head"><div><span class="kicker">Case studies</span><h2 class="h2" id="cs-h" data-split>Client work, in their words</h2></div><p class="sub" data-rise>Each case is built only from what the client said in their endorsement. Results stay blank until the numbers are confirmed.</p></div>
+<div class="sec-head"><div><span class="kicker">Case studies</span><h2 class="h2" id="cs-h" data-split>Client work, in their words</h2></div><p class="sub" data-rise>Each case is built only from what the client said in their endorsement.</p></div>
 <div class="stack">{case_html}</div></div></section>
 <section class="sec bg-deep dark" aria-labelledby="q-h"><div class="wrap">
 <div class="sec-head"><div><span class="kicker">Written endorsements</span><h2 class="h2" id="q-h" data-split>What partners say</h2></div></div>

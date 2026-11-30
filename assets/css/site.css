@@ -527,3 +527,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @media (max-width:760px){.hero-note{display:inline-block;padding:10px 14px;border-radius:14px;background:rgba(4,14,24,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}}
 .l-photos{grid-template-rows:repeat(2,minmax(0,1fr))}.l-photos div{overflow:hidden;min-height:0;min-width:0}.l-photos img{display:block}.l-photos svg{width:20px;height:20px;flex:none}.l-photos div:last-child{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px}
 .scroll-cue{color:var(--tx-2)}
+
+/* v2.1: decorative map in the services track */
+.t-art img{width:72%;height:auto;opacity:.9}
+/* keyboard skip for the pinned services gallery */
+.skip-hs{position:absolute;left:var(--pad,24px);top:8px;z-index:5;transform:translateY(-200%);background:var(--bg-1,#071827);color:#fff;padding:8px 12px;border-radius:8px}
+.skip-hs:focus{transform:none}
+.quiz-prefill{margin-bottom:24px}
+.quiz-prefill-flags{margin:8px 0 0;padding-left:1.2em}

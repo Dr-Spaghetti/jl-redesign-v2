@@ -600,3 +600,5 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .hero-note a.num,.sub a.num{padding-block:14px;margin-block:-14px}
 @media (max-width:599px){.tours{grid-auto-flow:row dense}.tour-w5{grid-column:span 2}.tour-w5 .logo-slot{height:48px}.tour-w5 .logo-slot img{width:min(calc(48px * var(--ar)),100%);max-height:48px}}
 @media (max-width:359px){.tour-w4{grid-column:span 2}.tour-w4 .logo-slot img{width:min(calc(48px * var(--ar)),100%);max-height:48px}}
+.l-photos div.l-tile{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px}
+@media (max-width:480px){.l-photos div.l-tile{flex-direction:column;gap:2px;font-size:10px;line-height:1.1;text-align:center}}

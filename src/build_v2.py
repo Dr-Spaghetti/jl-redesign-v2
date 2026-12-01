@@ -199,7 +199,7 @@ def tours():
 
 def listing(after):
     if after:
-        return f'''<div class="listing"><div class="l-photos"><div class="main"><img src="/assets/img/vinny-360-camera-480.webp" alt="A completed Google Business Profile with office photos and a published 360° tour" width="480" height="480" loading="lazy"></div><div style="background:#0d3a3a;color:#bdf3df">{ic2("camera")}&nbsp;Office photos</div><div style="background:#0d3a3a;color:#bdf3df">{ic("orbit")}&nbsp;360° tour</div></div>
+        return f'''<div class="listing"><div class="l-photos"><div class="main"><img src="/assets/img/vinny-360-camera-480.webp" alt="A completed Google Business Profile with office photos and a published 360° tour" width="480" height="480" loading="lazy"></div><div class="l-tile" style="background:#0d3a3a;color:#bdf3df">{ic2("camera")}&nbsp;Photos</div><div style="background:#0d3a3a;color:#bdf3df">{ic("orbit")}&nbsp;360° tour</div></div>
 <div class="l-body"><div class="l-name">Your firm <span class="chip-s ok">Verified</span></div>
 <div class="l-row">{ic("badge")}Primary category: your exact practice area</div><div class="l-row">{ic("check")}Name, address, phone match everywhere</div><div class="l-row">{ic("clock")}Hours listed</div><div class="l-row">{ic("orbit")}360° tour published</div></div></div>'''
     return f'''<div class="listing"><div class="l-photos"><div class="main">No photos</div><div></div><div></div></div>

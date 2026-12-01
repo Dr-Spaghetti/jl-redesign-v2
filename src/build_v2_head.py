@@ -14,6 +14,19 @@ def tour_url(u):
         return m.group(1).rstrip("/")
     return u
 marquee={("East Cherokee Veterinary Clinic" if k.startswith("East Chrokee") else k):tour_url(v) for k,v in marquee.items()}
+# Live marquee only has a bare /maps/place/<name> search for these 6, which opens an empty map.
+# CIDs come from the v2 photosphere FIDs; each was opened in Chrome and resolves to the named business.
+TOUR_CID={
+ "Jacoby & Meyers":"9300412518613935601",
+ "Morris Bart":"16794113986300908494",
+ "NextLaw - Seattle":"11480832250450948833",
+ "Omega Law Group":"11554349131193602076",
+ "Schiller & Hamilton":"3876799643163242429",
+ "Siegfried & Jensen":"6125394003563543315",
+}
+for _k,_cid in TOUR_CID.items():
+    assert _k in marquee, _k
+    marquee[_k]=f"https://www.google.com/maps?cid={_cid}"
 
 # ---------- icons (lucide, stroke 1.5) ----------
 def ic(name):

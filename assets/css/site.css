@@ -540,3 +540,57 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .skip-hs:focus{transform:none}
 .quiz-prefill{margin-bottom:24px}
 .quiz-prefill-flags{margin:8px 0 0;padding-left:1.2em}
+
+/* ---------- v2.1d fixes ---------- */
+/* hidden must win over component display rules (quiz Back on Q1, hidden form field / section) */
+.q-back[hidden],.field[hidden],.sec[hidden],.quiz-prefill-flags[hidden]{display:none!important}
+/* tour wall: optical size balance, scale only (no crop, no plate) */
+.tour .logo-slot{max-width:none;width:100%}
+.tour a{padding-left:10px;padding-right:10px}
+.tour .logo-slot img{width:min(var(--lw,148px),100%);max-width:100%;height:auto;max-height:56px}
+@media (max-width:560px){.tour a{padding-left:8px;padding-right:8px}}
+/* tap targets >= 44px */
+.menu-btn{height:44px}
+.btn-sm{height:44px}
+.nav a{display:inline-flex;align-items:center;min-height:44px}
+.social a{width:44px;height:44px}
+.chip{height:44px}
+.q-back{min-height:44px;padding:0 12px 0 0}
+.skip{min-height:44px;display:inline-flex;align-items:center}
+.skip-hs{min-height:44px;display:inline-flex;align-items:center}
+.link{min-height:44px}
+.crumbs li{display:flex;align-items:center}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px}
+.crumbs{margin-bottom:24px}
+.radio{min-height:44px}
+.ftr ul{gap:0}
+.ftr ul a{display:inline-flex;align-items:center;min-height:44px;padding:4px 0}
+.ftr-bot nav a{display:inline-flex;align-items:center;min-height:44px}
+.ftr-bot{padding-top:12px;padding-bottom:24px}
+/* 320-420px: nothing may clip */
+@media (max-width:420px){
+  .stat{padding:20px 12px}
+  .stat b{font-size:32px}
+  .stat span{font-size:13px}
+  .cta-box{padding:24px 18px}
+  .price{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){.detail{grid-template-columns:minmax(0,1fr)}.price{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.price{grid-template-columns:minmax(0,1fr)}}
+/* before/after: listings fit their half-pane at 320-480 without clipping */
+@media (max-width:480px){
+  .ba-pane{padding:52px 6px 16px}
+  .ba .listing{width:calc(50% - 8px);font-size:12px}
+  .ba .l-photos{height:96px}
+  .ba .l-photos div:last-child{flex-direction:column;gap:2px;font-size:10px;line-height:1.1;text-align:center}
+  .ba .l-body{padding:10px 8px 12px;gap:6px}
+  .ba .l-name{font-size:14px;flex-wrap:wrap;gap:4px}
+  .ba .l-row{gap:6px;align-items:flex-start;line-height:1.3}
+  .ba .l-row svg{width:13px;height:13px;margin-top:1px}
+  .ba .chip-s{font-size:10px;padding:2px 6px;line-height:14px}
+}
+.ftr ul a,.crumbs a,.link{min-width:44px}
+.link{justify-content:flex-start}
+@media (min-width:1021px){.hdr-tel{display:inline-flex;align-items:center;min-height:44px}}
+.contact-list a{display:inline-flex;align-items:center;min-height:44px}
+.contact-list li{padding:10px 0}

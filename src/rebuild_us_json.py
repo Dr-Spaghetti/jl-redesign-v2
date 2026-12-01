@@ -32,6 +32,7 @@ DROP_EXACT = {
     "Central Tucson, AZ",
     "Downtown Houston, TX",  # same class of unsourced sub-market as North Loop
     "Buckhead, GA",          # Atlanta neighborhood, not a census place
+    "Manhattan, NY",         # NYC borough; duplicates "New York, NY" (1.7px apart)
 }
 
 # Labels that are neighborhoods / marketing sub-markets, not cities.

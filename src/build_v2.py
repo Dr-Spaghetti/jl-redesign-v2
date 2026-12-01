@@ -1,4 +1,4 @@
-import os
+import os, math
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"build_v2_head.py")).read())
 from collections import Counter, OrderedDict
 LOGOS=json.load(open(f"{A}/marquee-logos.json"))
@@ -94,7 +94,7 @@ def page(path,title,desc,body,cur=None,schema="",og_img="/assets/img/og-card.jpg
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="noindex, nofollow">
-{"" if path in ("/404.html","/thank-you/") else f'<link rel="canonical" href="{canon}">'}
+{"" if path=="/404.html" else f'<link rel="canonical" href="{canon}">'}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Justify Local"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{og_abs}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@JustifyLocal">
 <meta name="theme-color" content="#071827">
@@ -134,7 +134,7 @@ def phero(cr,h1,sub,actions=False,kicker=None,art=None):
     if art:
         artH=f'<div class="phero-art" aria-hidden="true"><div class="pa-card" data-tilt="9"><img src="/assets/img/{art}.webp" alt="" width="800" height="800"><span class="pa-glow"></span></div><span class="pa-ring"></span></div>'
     return f'''<section class="phero bg-deep dark{" has-art" if art else ""}"><img class="phero-map" data-depth="1.2" src="/assets/img/us-map-glow.svg" alt="" width="960" height="604">
-<div class="wrap">{artH}<div class="phero-copy">{crumbs(cr)}{k}<h1 data-split>{h1}</h1><p class="sub" data-rise>{sub}</p>{act}</div></div></section>'''
+<div class="wrap">{artH}<div class="phero-copy">{crumbs(cr)}{k}<h1 data-split>{h1}</h1>{f'<p class="sub" data-rise>{sub}</p>' if sub else ""}{act}</div></div></section>'''
 
 def stats_band(neg=True):
     def parse(n):
@@ -151,6 +151,7 @@ def quotes_html(card="glass"):
 
 # Official uncut logo files (filename, width, height) for dark tour tiles.
 # Hennessey uses the official white wordmark here; the official HD square mark is used on light case cards.
+LOGO_AREA=28*28*(273/38)  # px^2: the widest wordmark (CCK) renders 28px tall
 OFFICIAL_TOUR={
  "Bader Law - ATL":("bader-law.svg",267,46),
  "Crisp":("crisp.svg",1452,561),
@@ -181,7 +182,9 @@ def tours():
         extra=""
         if official:
             fn,w,h=official
-            vis=f'<div class="logo-slot"><img src="/assets/img/logos/{fn}" width="{w}" height="{h}" alt="" loading="lazy" decoding="async"></div>'
+            # Optical balance: equal ink-box area (CCK lands at 28px tall), height capped at 56px. Scale only, aspect kept.
+            ar=w/h; lw=min(math.sqrt(LOGO_AREA*ar),56*ar)
+            vis=f'<div class="logo-slot"><img src="/assets/img/logos/{fn}" width="{w}" height="{h}" alt="" loading="lazy" decoding="async" style="--lw:{lw:.1f}px"></div>'
         elif n in TEXT_ONLY or not logo:
             vis=""  # firm name already in <b>, same type as the tile; no placeholder mark
             extra=" tour-text"
@@ -335,19 +338,19 @@ home_body=f'''
 <div class="sec-head"><div><span class="kicker">Endorsements</span><h2 class="h2" id="proof-h" data-split>What firms say about working with Vinny</h2></div><p class="sub" data-rise>Read what partners say, then open their 360° tours on Google Maps and judge the work yourself.</p></div>
 {quotes_html()}
 <h3 class="h3" style="margin-top:96px" data-rise>Trusted by industry leaders nationwide</h3>
-<p class="p2" style="margin-top:8px" data-rise>Each tile opens a 360° tour we published on Google Maps. These are tour clients, not a list of exclusive Partnership seats.</p>
+<p class="p2" style="margin-top:8px" data-rise>Each tile opens the client’s Google Maps listing, where the 360° tour is published.</p>
 {tours()}
 <p style="margin-top:36px"><a class="link" href="/our-results/">All results and endorsements {ARW}</a></p>
 </div></section>
 
 <section class="sec bg-teal dark" id="markets" aria-labelledby="excl-h"><div class="wrap">
 <div class="sec-head"><div><span class="kicker">Local exclusivity</span><h2 class="excl-big" id="excl-h" data-split>One industry per market. No exceptions.</h2></div>
-<p class="sub" data-rise>The JustifyLocal Partnership takes only one industry per market, with no exceptions. The 360° tour logos on this site are tours we have published, not a list of exclusive Partnership seats. Filter the map by state.</p></div>
+<p class="sub" data-rise>The JustifyLocal Partnership takes only one industry per market, with no exceptions. Filter the map by state.</p></div>
 {state_map()}
 <div class="ai-grid" data-rise data-stagger>
 <div class="ai-card glass" data-tilt="6">{ic("map")}<b>Google Maps 3-pack</b><p>Categories, reviews, citations, and verified locations.</p></div>
 <div class="ai-card glass" data-tilt="6">{ic("search")}<b>Organic results</b><p>Location and service-area pages that match your profile.</p></div>
-<div class="ai-card glass" data-tilt="6">{ic("msg")}<b>AI search</b><p>SEO packages include AI search visibility (ChatGPT, AI Overviews) as a built-in part of the work.</p></div>
+<div class="ai-card glass" data-tilt="6">{ic("msg")}<b>AI search</b><p>Our SEO packages cover AI search visibility (ChatGPT, AI Overviews). Ask for it in your audit.</p></div>
 </div></div></section>
 
 {faq_block(["tours","multi","competitors","cost","expansion","heldback"],title="You asked, we answered",intro="No fluff. The essential answers about partnering with us.")}
@@ -438,7 +441,7 @@ page("/about/","About Justify Local | Founded by Vincent Crocitto",
  cur="/about/",schema=ld(org_graph(),person(),{"@type":"AboutPage","url":BASE+"/about/","about":{"@id":ORG_ID}},crumbs_ld("/about/",[("Home","/"),("About","/about/")])))
 
 # ================= RESULTS =================
-cut="".join(f'<figure class="quote glass" data-tilt="6"><div class="qm" aria-hidden="true">“</div><blockquote><p>{esc(q)}…</p></blockquote><figcaption><b>{esc(r.split(", ")[1])}</b>{esc(r.split(", ")[0])}</figcaption></figure>' for q,r in QUOTES_CUT)
+cut="".join(f'<figure class="quote glass" data-tilt="6"><div class="qm" aria-hidden="true">“</div><blockquote><p>{esc(q)}</p></blockquote><figcaption><b>{esc(r.split(", ")[1])}</b>{esc(r.split(", ")[0])}</figcaption></figure>' for q,r in QUOTES_CUT)
 vid="".join(f'<figure class="quote glass-l"><div class="vid"><p class="p3">Video endorsement on file. The embed will appear here once a publishable file is approved.</p></div><figcaption><b>{esc(n)}</b>{esc(r)}</figcaption></figure>' for n,r in VIDEO)
 cases=[("Omega Law Group","Google Business Profiles set up for over 20 locations","GBP Market Expansion, verification","ol"),
        ("Sisu Legal","Help avoiding a GBP suspension, on a call over a long holiday weekend","Stay Verified on Google",None),
@@ -463,11 +466,11 @@ page("/our-results/","Results and endorsements | Justify Local",
 <div class="sec-head"><div><span class="kicker">Written endorsements</span><h2 class="h2" id="q-h" data-split>What partners say</h2></div></div>
 {quotes_html()}
 <div class="quotes" style="margin-top:24px" data-rise data-stagger>{cut}</div></div></section>
-<section class="sec bg-mint light" aria-labelledby="v-h"><div class="wrap">
+<section class="sec bg-mint light" aria-labelledby="v-h" hidden><div class="wrap">
 <div class="sec-head"><div><span class="kicker">Video endorsements</span><h2 class="h2" id="v-h" data-split>Hear it from them</h2></div></div>
 <div class="quotes q4" data-rise data-stagger>{vid}</div></div></section>
 <section class="sec bg-teal dark" aria-labelledby="t-h"><div class="wrap">
-<div class="sec-head"><div><span class="kicker">360° tours on Google Maps</span><h2 class="h2" id="t-h" data-split>Open a client’s 360° tour</h2></div><p class="sub" data-rise>Every tile opens a live 360° view on Google Maps for a business on our client wall.</p></div>
+<div class="sec-head"><div><span class="kicker">360° tours on Google Maps</span><h2 class="h2" id="t-h" data-split>Open a client’s 360° tour</h2></div><p class="sub" data-rise>Each tile opens the client’s Google Maps listing, where the 360° tour is published.</p></div>
 {tours()}</div></section>
 {cta()}''',cur="/our-results/",schema=ld(org_graph(),crumbs_ld("/our-results/",[("Home","/"),("Results","/our-results/")])))
 
@@ -534,11 +537,13 @@ page("/request-your-free-gbp-audit/","Free Google Business Profile audit | Justi
  f'''<section class="sec bg-cream light" id="form"><div class="wrap split">
 <div class="panel glass-l" data-rise>
 <div class="quiz-prefill notice" id="quiz-prefill" hidden>
-<p>We flagged <strong class="quiz-prefill-n">0</strong> priority areas from your 60-second check — enter your firm’s GBP link below so we can inspect them live.</p>
+<p class="quiz-prefill-msg">We flagged <strong class="quiz-prefill-n">0</strong> <span class="quiz-prefill-unit">priority areas</span> from your 60-second check — enter your firm’s GBP link below so we can inspect them live.</p>
 <ul class="quiz-prefill-flags"></ul>
 </div>
 <form class="form" data-preview action="#" method="post" novalidate>
 <input type="hidden" name="quiz_score" id="a-quiz-score" value="">
+<input type="hidden" name="quiz_of" id="a-quiz-of" value="">
+<input type="hidden" name="quiz_flagged" id="a-quiz-flagged" value="">
 <input type="hidden" name="quiz_flags" id="a-quiz-flags" value="">
 <div class="field full"><label for="a-name">Full name</label><input id="a-name" name="name" autocomplete="name" required></div>
 <div class="field"><label for="a-email">Email</label><input id="a-email" name="email" type="email" autocomplete="email" required></div>
@@ -551,7 +556,7 @@ page("/request-your-free-gbp-audit/","Free Google Business Profile audit | Justi
 <div class="field full"><label for="a-web">Website <span class="hint">Optional</span></label><input id="a-web" name="website" type="url" autocomplete="url" placeholder="https://"></div>
 <div class="field full"><fieldset><legend>Do you work with an SEO or local SEO company now?</legend><label class="radio"><input type="radio" name="seo" value="yes"> Yes</label><label class="radio"><input type="radio" name="seo" value="no"> No</label></fieldset></div>
 <div class="field full"><label for="a-goal">Primary goals <span class="hint">Optional</span></label><textarea id="a-goal" name="goals" style="min-height:96px"></textarea></div>
-<div class="field full"><label class="radio"><input type="checkbox" name="ai" value="yes"> Also check how my business shows up in AI search (ChatGPT, AI Overviews)</label></div>
+<div class="field full" hidden><label class="radio"><input type="checkbox" name="ai" value="yes" disabled> Also check how my business shows up in AI search (ChatGPT, AI Overviews)</label></div>
 <div class="full"><button class="btn btn-primary" type="submit" style="width:100%">Request my free audit</button></div>
 <p class="form-note full">We reply within 24 hours. No obligation. Preview: this form is not connected yet, so nothing will be sent.</p>
 <p class="form-status" role="status" tabindex="-1" hidden></p></form></div>
@@ -587,8 +592,12 @@ for slug,ttl,dsc in [("privacy-policy","Privacy policy","How Justify Local colle
                      ("terms-and-conditions","Terms and conditions","The terms for using justifylocal.com."),
                      ("ada-compliance","Accessibility","How to request accessibility accommodations from Justify Local.")]:
     h=legal_html(open(f"{A}/legal/{slug}.txt").read())
-    note='<div class="notice">Ported from the live page and flagged for legal review before launch. Generator leftovers (placeholder country lines) were replaced with neutral wording because a primary formation-state record could not be verified in this pass.'+(' Suggested for review: add a conformance target (for example WCAG 2.2 AA), a phone and email route, and a response time.' if slug=="ada-compliance" else '')+'</div>'
-    page(f"/{slug}/",f"{ttl} | Justify Local",dsc,phero([("Home","/"),(ttl,f"/{slug}/")],esc(ttl),"Last reviewed with the live site on November 29, 2026.")+f'''<section class="sec bg-cream light"><div class="wrap"><div class="legal glass-l">{note}{h}</div></div></section>''',schema=ld(org_graph()))
+    # Internal legal-review flag lives in README-v2.md, not on the page.
+    # 3. TermsFeed cookie-article pointer removed. The two "created with the help of the ... Generator"
+    #    credits are KEPT: TermsFeed's Terms of Use require the credit on free-plan agreements (see README).
+    h=h.replace(" You can learn more about cookies on TermsFeed website article.","")
+    note=""
+    page(f"/{slug}/",f"{ttl} | Justify Local",dsc,phero([("Home","/"),(ttl,f"/{slug}/")],esc(ttl),None)+f'''<section class="sec bg-cream light"><div class="wrap"><div class="legal glass-l">{note}{h}</div></div></section>''',schema=ld(org_graph()))
 page("/thank-you/","Thank you | Justify Local","Thanks for contacting Justify Local.",phero([("Home","/"),("Thank you","/thank-you/")],"Thank you","Thanks for taking the time to reach out. We will get in touch within 24 hours.")+f'<section class="sec-sm sec bg-dusk dark"><div class="wrap"><a class="btn btn-quiet" href="/">Back to the homepage</a></div></section>')
 page("/404.html","Page not found | Justify Local","This page does not exist.",phero([("Home","/"),("404","/404.html")],"That page is off the map","The link may be old. Try the services page or call us.")+f'<section class="sec-sm sec bg-dusk dark"><div class="wrap hero-actions" style="margin:0"><a class="btn btn-primary" href="/services/">See services</a><a class="btn btn-quiet num" href="tel:{TEL}">{PHONE}</a></div></section>')
 

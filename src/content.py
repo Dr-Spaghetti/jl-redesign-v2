@@ -91,10 +91,10 @@ QUOTES_FULL=[  # home + /our-results/ (complete on the live site)
  ("I work with Vinny and he is fantastic",None,"Managing Partner, Campson Law"),
  ("We use him exclusively for all of our Google Virtual Tour needs.",None,"Founder and CEO, Hennessey Digital"),
 ]
-QUOTES_CUT=[  # truncated with "..." in the live site's own HTML
- ("I reached out to Vinny to get help with my GMB and try to avoid a suspension. He kindly offered to hop on a call today, on a long holiday weekend, an","Owner, Sisu Legal"),
- ("I had the pleasure of working with Vinny to set up Google Business Profiles for over 20 different locations, and I couldn’t be more impressed with his","Director of Marketing, Omega Law Group"),
- ("Vinny Crocitto has been an invaluable partner for our firm since its inception. Shortly after our launch, Vinnie was wheels up and out on scene to sho","Managing Attorney, NextLaw"),
+QUOTES_CUT=[  # live site's HTML truncates these mid-word ("an...", "his...", "sho..."); no full text on file.
+ # Shown up to the last complete sentence, verbatim. Omega's only sentence is itself cut off, so it is not shown.
+ ("I reached out to Vinny to get help with my GMB and try to avoid a suspension.","Owner, Sisu Legal"),
+ ("Vinny Crocitto has been an invaluable partner for our firm since its inception.","Managing Attorney, NextLaw"),
 ]
 VIDEO=[("Jasmine Del Toro","Director of Marketing, Omega Law Group"),("James Johnson","Director of Marketing, TED Law"),
  ("Andy Seavers","Founder & CEO, Case Status"),("Ted Sink","Founder, TED Law")]

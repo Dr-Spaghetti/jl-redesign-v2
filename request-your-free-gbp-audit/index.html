@@ -31,11 +31,13 @@
 <div class="wrap"><div class="phero-art" aria-hidden="true"><div class="pa-card" data-tilt="9"><img src="/assets/img/gbp-phone.webp" alt="" width="800" height="800"><span class="pa-glow"></span></div><span class="pa-ring"></span></div><div class="phero-copy"><nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li aria-current="page">Free GBP audit</li></ol></nav><h1 data-split>Request your free GBP audit</h1><p class="sub" data-rise>Every day your GBP has errors, you lose revenue. Tell us where to look and we will show you what is holding it back, with a short, prioritized plan you can act on.</p></div></div></section><section class="sec bg-cream light" id="form"><div class="wrap split">
 <div class="panel glass-l" data-rise>
 <div class="quiz-prefill notice" id="quiz-prefill" hidden>
-<p>We flagged <strong class="quiz-prefill-n">0</strong> priority areas from your 60-second check — enter your firm’s GBP link below so we can inspect them live.</p>
+<p class="quiz-prefill-msg">We flagged <strong class="quiz-prefill-n">0</strong> <span class="quiz-prefill-unit">priority areas</span> from your 60-second check — enter your firm’s GBP link below so we can inspect them live.</p>
 <ul class="quiz-prefill-flags"></ul>
 </div>
 <form class="form" data-preview action="#" method="post" novalidate>
 <input type="hidden" name="quiz_score" id="a-quiz-score" value="">
+<input type="hidden" name="quiz_of" id="a-quiz-of" value="">
+<input type="hidden" name="quiz_flagged" id="a-quiz-flagged" value="">
 <input type="hidden" name="quiz_flags" id="a-quiz-flags" value="">
 <div class="field full"><label for="a-name">Full name</label><input id="a-name" name="name" autocomplete="name" required></div>
 <div class="field"><label for="a-email">Email</label><input id="a-email" name="email" type="email" autocomplete="email" required></div>
@@ -48,7 +50,7 @@
 <div class="field full"><label for="a-web">Website <span class="hint">Optional</span></label><input id="a-web" name="website" type="url" autocomplete="url" placeholder="https://"></div>
 <div class="field full"><fieldset><legend>Do you work with an SEO or local SEO company now?</legend><label class="radio"><input type="radio" name="seo" value="yes"> Yes</label><label class="radio"><input type="radio" name="seo" value="no"> No</label></fieldset></div>
 <div class="field full"><label for="a-goal">Primary goals <span class="hint">Optional</span></label><textarea id="a-goal" name="goals" style="min-height:96px"></textarea></div>
-<div class="field full"><label class="radio"><input type="checkbox" name="ai" value="yes"> Also check how my business shows up in AI search (ChatGPT, AI Overviews)</label></div>
+<div class="field full" hidden><label class="radio"><input type="checkbox" name="ai" value="yes" disabled> Also check how my business shows up in AI search (ChatGPT, AI Overviews)</label></div>
 <div class="full"><button class="btn btn-primary" type="submit" style="width:100%">Request my free audit</button></div>
 <p class="form-note full">We reply within 24 hours. No obligation. Preview: this form is not connected yet, so nothing will be sent.</p>
 <p class="form-status" role="status" tabindex="-1" hidden></p></form></div>

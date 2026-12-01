@@ -65,13 +65,17 @@ $$('[data-quiz]').forEach(q => {
     const list = $('.q-recs', q); list.innerHTML = '';
     const map = JSON.parse(q.dataset.services);
     if (!recs.size) list.innerHTML = '<li>Your answers cover the basics. The free audit checks the details you cannot see from the dashboard, like citations and competitors in the 3-pack.</li>';
-    recs.forEach(k => { const s = map[k]; const li = d.createElement('li'); li.innerHTML = `<a href="${s.url}">${s.name}</a><span>${s.why}</span>`; list.appendChild(li); });
+    // verify + tour point at the same service page: list each service once
+    const seen = new Set();
+    recs.forEach(k => { const s = map[k]; if (!s || seen.has(s.url)) return; seen.add(s.url); const li = d.createElement('li'); li.innerHTML = `<a href="${s.url}">${s.name}</a><span>${s.why}</span>`; list.appendChild(li); });
     $('.q-headline', q).textContent = ok === scored ? 'Strong foundation' : ok >= scored - 2 ? 'A few gaps worth fixing' : 'Your profile needs attention';
     const cta = $('.q-actions a.btn-primary', q);
     if (cta) {
       const url = new URL('/request-your-free-gbp-audit/', location.origin);
       const flags = [...recs].join(',');
-      url.searchParams.set('score', String(recs.size));
+      url.searchParams.set('score', String(ok));          // healthy checks
+      url.searchParams.set('of', String(scored));
+      url.searchParams.set('flagged', String(recs.size)); // priority areas listed in the banner
       if (flags) url.searchParams.set('flags', flags);
       cta.href = url.pathname + url.search;
     }
@@ -85,9 +89,11 @@ $$('[data-quiz]').forEach(q => {
   const box = $('#quiz-prefill');
   if (!box) return;
   const params = new URLSearchParams(location.search);
-  if (!params.has('score') && !params.has('flags')) return;
+  if (!params.has('score') && !params.has('flags') && !params.has('flagged')) return;
   const flags = (params.get('flags') || '').split(',').map(s => s.trim()).filter(Boolean);
-  const n = params.get('score') || String(flags.length);
+  const score = (params.get('score') || '').replace(/[^0-9]/g, '');
+  const of = (params.get('of') || '').replace(/[^0-9]/g, '');
+  const n = flags.length;
   const names = {
     verify: 'Verification / new location',
     suspend: 'Suspension / Stay Verified',
@@ -96,12 +102,21 @@ $$('[data-quiz]').forEach(q => {
     reviews: '1-star review issues',
     expand: 'Market expansion',
   };
-  $('.quiz-prefill-n', box).textContent = n;
+  const msg = $('.quiz-prefill-msg', box);
+  if (n === 0) {
+    msg.textContent = 'Your answers cover the basics. The free audit checks the details you cannot see from the dashboard, like citations and competitors in the 3-pack.';
+  } else {
+    $('.quiz-prefill-n', box).textContent = String(n);
+    $('.quiz-prefill-unit', box).textContent = n === 1 ? 'priority area' : 'priority areas';
+  }
   const ul = $('.quiz-prefill-flags', box);
   ul.innerHTML = flags.map(f => `<li>${names[f] || f}</li>`).join('');
+  ul.hidden = n === 0;
   box.hidden = false;
-  const hs = $('#a-quiz-score'), hf = $('#a-quiz-flags');
-  if (hs) hs.value = n;
+  const hs = $('#a-quiz-score'), hn = $('#a-quiz-flagged'), hf = $('#a-quiz-flags');
+  if (hs) hs.value = score;  // healthy checks
+  const ho = $('#a-quiz-of'); if (ho) ho.value = of;
+  if (hn) hn.value = String(n);
   if (hf) hf.value = flags.join(',');
 })();
 

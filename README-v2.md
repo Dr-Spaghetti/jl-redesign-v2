@@ -15,7 +15,13 @@ Logos are untouched. Preview is noindex. Do not create a new Vercel share link (
 ## Open items carried off the page (v2.1d)
 
 - **Legal pages need a legal pass before launch.** Privacy, Terms, and Accessibility were ported from the live site. Generator leftovers (placeholder country lines) were replaced with neutral wording because no primary formation-state record was verified. Accessibility has no conformance target (for example WCAG 2.2 AA), no phone/email route, and no response time. These notes used to show on the page; they now live here.
-- **TermsFeed credits kept on purpose.** "This Privacy Policy has been created with the help of the Privacy Policy Generator" and "This Terms and Conditions agreement has been created with the help of the Terms and Conditions Generator" stay. TermsFeed's help page (https://www.termsfeed.com/help/agreement-credits-link/, checked Nov 30, 2026) says the free plan's Terms of Use ask you to keep the credit visible; removing it takes a paid plan or a one-time purchase. Nick decides (spend) or a lawyer rewrites the policies. The separate "learn more about cookies on TermsFeed website article" pointer is not the credit and was removed.
+- **TermsFeed credit kept (free-plan requirement), moved to the foot.** The two mid-paragraph "created with the help of…" sentences were removed. Privacy and Terms each end with one muted 13px line linking the generator on termsfeed.com (`rel=noopener`). See termsfeed.com/help/agreement-credits-link. Removing it entirely needs a paid TermsFeed plan or a lawyer rewrite.
 - **Video endorsements section is hidden** (`hidden` on the section) until publishable embeds exist.
 - **Omega's truncated quote is not shown.** The live site cuts it mid-word and no full text is on file. Sisu and NextLaw show their first complete sentence, verbatim.
 - **AI search checkbox on the audit form is hidden and disabled** until Nick or Vinny confirm the offer.
+
+## v2.1e notes
+- `studio-360.*` (carried a "Meta AI" watermark) is deleted. Every placement and the OG card now use `vinny-360-camera` (the real JL photo already in the repo). The listing illustration's second thumbnail became an "Office photos" text tile so the same photo isn't shown twice.
+- Hennessey Digital tour tile now opens the "Hennessey Digital" Google Maps listing (cid 10888819167099891350, internet marketing service, hennessey.com). The old marquee cid opened "Hennessey Studios" at the same address. Vinny should confirm which listing carries the 360° tour.
+- NextLaw tile is labelled Olympia (its listing is NextLaw PLLC, 115 State Ave NE, Olympia WA).
+- Tour logos: wordmarks with aspect ≥5:1 span 2 columns below 600px (≥4:1 below 360px); heights floor at 29px in the area formula. No logo renders under 28px at 320/390/768/1024/1440.

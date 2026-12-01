@@ -594,3 +594,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @media (min-width:1021px){.hdr-tel{display:inline-flex;align-items:center;min-height:44px}}
 .contact-list a{display:inline-flex;align-items:center;min-height:44px}
 .contact-list li{padding:10px 0}
+/* v2.1e */
+.legal .legal-credit{font-size:13px;margin:32px 0 0;color:var(--pt-3)}
+.legal .legal-credit a{color:inherit;text-decoration:underline;padding-block:15px;margin-block:-15px}
+.hero-note a.num,.sub a.num{padding-block:14px;margin-block:-14px}
+@media (max-width:599px){.tours{grid-auto-flow:row dense}.tour-w5{grid-column:span 2}.tour-w5 .logo-slot{height:48px}.tour-w5 .logo-slot img{width:min(calc(48px * var(--ar)),100%);max-height:48px}}
+@media (max-width:359px){.tour-w4{grid-column:span 2}.tour-w4 .logo-slot img{width:min(calc(48px * var(--ar)),100%);max-height:48px}}

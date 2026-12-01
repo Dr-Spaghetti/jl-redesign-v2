@@ -163,7 +163,7 @@ OFFICIAL_TOUR={
  "Superior Carpet Cleaning & Air Ducts":("superior-carpet.png",273,48),
  "Morris Bart":("morris-bart.svg",315,104),
  "New Frontier Immigration Law":("new-frontier.webp",288,184),
- "NextLaw - Seattle":("nextlaw.png",414,81),
+ "NextLaw - Olympia":("nextlaw.png",414,81),
  "Schiller & Hamilton":("schiller-hamilton.png",272,84),
  "Siegfried & Jensen":("siegfried-jensen.png",399,63),
  "New York Life":("new-york-life.png",152,152),
@@ -183,8 +183,11 @@ def tours():
         if official:
             fn,w,h=official
             # Optical balance: equal ink-box area (CCK lands at 28px tall), height capped at 56px. Scale only, aspect kept.
-            ar=w/h; lw=min(math.sqrt(LOGO_AREA*ar),56*ar)
-            vis=f'<div class="logo-slot"><img src="/assets/img/logos/{fn}" width="{w}" height="{h}" alt="" loading="lazy" decoding="async" style="--lw:{lw:.1f}px"></div>'
+            # v2.1e: floor at 29px tall so the widest mark clears 28px in the 1440 slot; wide marks span 2 columns on phones (CSS).
+            ar=w/h; lw=min(max(math.sqrt(LOGO_AREA*ar),29*ar),56*ar)
+            if ar>=5: extra=" tour-w5"
+            elif ar>=4: extra=" tour-w4"
+            vis=f'<div class="logo-slot"><img src="/assets/img/logos/{fn}" width="{w}" height="{h}" alt="" loading="lazy" decoding="async" style="--lw:{lw:.1f}px;--ar:{ar:.4f}"></div>'
         elif n in TEXT_ONLY or not logo:
             vis=""  # firm name already in <b>, same type as the tile; no placeholder mark
             extra=" tour-text"
@@ -196,7 +199,7 @@ def tours():
 
 def listing(after):
     if after:
-        return f'''<div class="listing"><div class="l-photos"><div class="main"><img src="/assets/img/studio-360-480.webp" alt="A completed Google Business Profile with office photos and a published 360° tour" width="480" height="480" loading="lazy"></div><div><img src="/assets/img/vinny-360-camera-480.webp" alt="" width="480" height="480" loading="lazy"></div><div style="background:#0d3a3a;color:#bdf3df">{ic("orbit")}&nbsp;360° tour</div></div>
+        return f'''<div class="listing"><div class="l-photos"><div class="main"><img src="/assets/img/vinny-360-camera-480.webp" alt="A completed Google Business Profile with office photos and a published 360° tour" width="480" height="480" loading="lazy"></div><div style="background:#0d3a3a;color:#bdf3df">{ic2("camera")}&nbsp;Office photos</div><div style="background:#0d3a3a;color:#bdf3df">{ic("orbit")}&nbsp;360° tour</div></div>
 <div class="l-body"><div class="l-name">Your firm <span class="chip-s ok">Verified</span></div>
 <div class="l-row">{ic("badge")}Primary category: your exact practice area</div><div class="l-row">{ic("check")}Name, address, phone match everywhere</div><div class="l-row">{ic("clock")}Hours listed</div><div class="l-row">{ic("orbit")}360° tour published</div></div></div>'''
     return f'''<div class="listing"><div class="l-photos"><div class="main">No photos</div><div></div><div></div></div>
@@ -262,7 +265,7 @@ def tilt_services():
      "gbp-market-expansion-program":'',
      "stay-verified-on-google":'<img src="/assets/img/gbp-phone-480.webp" alt="" width="480" height="480" loading="lazy">',
      "reputation-defense-1-star-google-review-removal":'',
-     "google-360-tours-new-location-verification":'<img src="/assets/img/studio-360-480.webp" alt="" width="480" height="480" loading="lazy">',
+     "google-360-tours-new-location-verification":'<img src="/assets/img/vinny-360-camera-480.webp" alt="" width="480" height="480" loading="lazy">',
     }
     overlay={
      "gbp-market-expansion-program":'<div class="t-art" style="top:-120px"><img src="/assets/img/us-map-glow.svg" alt="" width="960" height="604" loading="lazy"></div>',
@@ -392,7 +395,7 @@ for s in SERVICES:
     extra=""
     if s["slug"] in ("google-360-tours-new-location-verification","stay-verified-on-google"):
         extra=before_after(h="A verified profile, before and after" if s["slug"]=="stay-verified-on-google" else "What a 360° tour adds to a profile",hid="ba-s")
-    img={"the-justifylocal-partnership":"city-pins","gbp-market-expansion-program":"city-pins","stay-verified-on-google":"gbp-phone","reputation-defense-1-star-google-review-removal":"gbp-phone","google-360-tours-new-location-verification":"studio-360"}[s["slug"]]
+    img={"the-justifylocal-partnership":"city-pins","gbp-market-expansion-program":"city-pins","stay-verified-on-google":"gbp-phone","reputation-defense-1-star-google-review-removal":"gbp-phone","google-360-tours-new-location-verification":"vinny-360-camera"}[s["slug"]]
     page(path,f'{s["name"]} | Justify Local',s["one"],
     phero(cr,esc(s["h1"]),esc(s["lede"]),actions=True,kicker=s["name"],art=img)+
     f'''<section class="sec bg-cream light"><div class="para" data-depth="1.4" style="left:-10%;bottom:4%;width:30%;height:50%;opacity:.14"><img src="/assets/img/{img}.webp" alt="" width="800" height="800" loading="lazy"></div><div class="wrap detail">
@@ -407,7 +410,7 @@ for s in SERVICES:
 # ================= ABOUT =================
 page("/about/","About Justify Local | Founded by Vincent Crocitto",
  "Justify Local was founded by Vincent Crocitto, a Google Product Expert and Level 10 Local Guide, to replace broken agency promises with clarity, accountability, and measurable growth.",
- phero([("Home","/"),("About","/about/")],"Founded out of frustration, run on accountability","Justify Local exists to replace confusion and short-term fixes with clarity, accountability, and measurable growth. We act as an invested partner, not a transactional vendor.",art="studio-360")+
+ phero([("Home","/"),("About","/about/")],"Founded out of frustration, run on accountability","Justify Local exists to replace confusion and short-term fixes with clarity, accountability, and measurable growth. We act as an invested partner, not a transactional vendor.",art="vinny-360-camera")+
  f'''<section class="sec bg-mint light"><div class="wrap founder">
 <div class="f-media"><div class="f-photo" data-reveal><picture><source type="image/webp" srcset="/assets/img/vinny-360-camera-480.webp 480w, /assets/img/vinny-360-camera.webp 800w" sizes="(max-width:900px) 100vw, 560px"><img src="/assets/img/vinny-360-camera.jpg" width="800" height="800" alt="Vincent Crocitto filming a 360° Google tour in a law firm lobby" loading="lazy" decoding="async"></picture></div>
 <div class="f-float a glass-l" data-depth="1.4">{ic("badge")}<div><b>Google Product Expert</b><span>Selected by Google for mastery of its platforms, compliance, and accuracy</span></div></div>
@@ -457,7 +460,7 @@ case_html="".join(f'''<article class="stack-card glass-l"><div><span class="idx"
 <dl><div><dt>What we did</dt><dd>{esc(w)}</dd></div><div><dt>Service</dt><dd>{esc(sv)}</dd></div></dl></article>''' for k,(n,w,sv,lg) in enumerate(cases))
 page("/our-results/","Results and endorsements | Justify Local",
  "Endorsements from CCK Law, Campson Law, Hennessey Digital, Omega Law Group and more, plus 19 client 360° tours you can open on Google Maps.",
- phero([("Home","/"),("Results","/our-results/")],"Built on results, backed by trust","Our track record in numbers, in our partners’ words, and in 360° tours you can open on Google Maps right now.",art="studio-360")+
+ phero([("Home","/"),("Results","/our-results/")],"Built on results, backed by trust","Our track record in numbers, in our partners’ words, and in 360° tours you can open on Google Maps right now.",art="vinny-360-camera")+
  f'''<section class="band bg-dusk dark" style="padding-bottom:64px"><div class="wrap stats-wrap" style="margin-top:-60px" data-rise>{stats_band()}</div></section>
 <section class="sec bg-cream light" aria-labelledby="cs-h"><div class="wrap">
 <div class="sec-head"><div><span class="kicker">Case studies</span><h2 class="h2" id="cs-h" data-split>Client work, in their words</h2></div><p class="sub" data-rise>Each case is built only from what the client said in their endorsement.</p></div>
@@ -593,9 +596,14 @@ for slug,ttl,dsc in [("privacy-policy","Privacy policy","How Justify Local colle
                      ("ada-compliance","Accessibility","How to request accessibility accommodations from Justify Local.")]:
     h=legal_html(open(f"{A}/legal/{slug}.txt").read())
     # Internal legal-review flag lives in README-v2.md, not on the page.
-    # 3. TermsFeed cookie-article pointer removed. The two "created with the help of the ... Generator"
-    #    credits are KEPT: TermsFeed's Terms of Use require the credit on free-plan agreements (see README).
+    # 3. TermsFeed cookie-article pointer removed. The free-plan credit is required (see README), so it is kept as a foot link.
     h=h.replace(" You can learn more about cookies on TermsFeed website article.","")
+    # v2.1e: credit sentences moved out of the body into one muted, linked line at the foot (Privacy + Terms only).
+    cred={"privacy-policy":(" This Privacy Policy has been created with the help of the Privacy Policy Generator.","https://www.termsfeed.com/privacy-policy-generator/","Privacy Policy Generator"),
+          "terms-and-conditions":(" This Terms and Conditions agreement has been created with the help of the Terms and Conditions Generator.","https://www.termsfeed.com/terms-conditions-generator/","Terms and Conditions Generator")}.get(slug)
+    if cred:
+        assert h.count(cred[0])==1, slug
+        h=h.replace(cred[0],"")+f'<p class="p3 legal-credit">Generated with TermsFeed’s <a href="{cred[1]}" target="_blank" rel="noopener">{cred[2]}<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>'
     note=""
     page(f"/{slug}/",f"{ttl} | Justify Local",dsc,phero([("Home","/"),(ttl,f"/{slug}/")],esc(ttl),None)+f'''<section class="sec bg-cream light"><div class="wrap"><div class="legal glass-l">{note}{h}</div></div></section>''',schema=ld(org_graph()))
 page("/thank-you/","Thank you | Justify Local","Thanks for contacting Justify Local.",phero([("Home","/"),("Thank you","/thank-you/")],"Thank you","Thanks for taking the time to reach out. We will get in touch within 24 hours.")+f'<section class="sec-sm sec bg-dusk dark"><div class="wrap"><a class="btn btn-quiet" href="/">Back to the homepage</a></div></section>')

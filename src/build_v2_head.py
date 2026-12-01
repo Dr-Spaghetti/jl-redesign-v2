@@ -27,10 +27,10 @@ TOUR_CID={
 for _k,_cid in TOUR_CID.items():
     assert _k in marquee, _k
     marquee[_k]=f"https://www.google.com/maps?cid={_cid}"
-# v2.1e: the marquee's Hennessey cid (6535640207074151789) opens "Hennessey Studios". The "Hennessey Digital"
-# listing (internet marketing service, hennessey.com, same address) is cid 10888819167099891350; verified in Chrome.
+# v2.1f: the marquee's Hennessey cid (6535640207074151789) is the listing that carries the tour and it is named
+# "Hennessey Studios" (verified in Chrome), so the tile is labelled Hennessey Studios. The Hennessey Digital listing has no tour.
 assert marquee["Hennessey Digital"]=="https://www.google.com/maps?cid=6535640207074151789"
-marquee["Hennessey Digital"]="https://www.google.com/maps?cid=10888819167099891350"
+marquee={("Hennessey Studios" if k=="Hennessey Digital" else k):v for k,v in marquee.items()}
 # v2.1e: the NextLaw cid is NextLaw PLLC, 115 State Ave NE, Olympia WA (verified in Chrome), so label it Olympia.
 marquee={("NextLaw - Olympia" if k=="NextLaw - Seattle" else k):v for k,v in marquee.items()}
 

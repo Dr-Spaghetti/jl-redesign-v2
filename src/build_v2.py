@@ -150,12 +150,12 @@ def quotes_html(card="glass"):
     return f'<div class="quotes" data-rise data-stagger>{out}</div>'
 
 # Official uncut logo files (filename, width, height) for dark tour tiles.
-# Hennessey uses the official white wordmark here; the official HD square mark is used on light case cards.
+# Hennessey Studios uses its official seal (logo-footer.svg from hennesseystudios.com); the official HD square mark stays on the light case card.
 LOGO_AREA=28*28*(273/38)  # px^2: the widest wordmark (CCK) renders 28px tall
 OFFICIAL_TOUR={
  "Bader Law - ATL":("bader-law.svg",267,46),
  "Crisp":("crisp.svg",1452,561),
- "Hennessey Digital":("hennessey-digital.svg",290,69),
+ "Hennessey Studios":("hennessey-studios-seal.svg",145,145),
  "Jacoby & Meyers":("jacoby-meyers.svg",294,49),
  "John Foy & Associates":("john-foy.svg",300,91),
  "Chisholm Chisholm & Kilpatrick LTD":("cck.svg",273,38),
@@ -175,7 +175,7 @@ OFFICIAL_TOUR={
 OFFICIAL_CASE={"ol":("omega-law-group.svg",1877,270,"wide"),"hd":("hennessey-digital-mark.svg",249,249,"mark")}
 
 def tours():
-    out=""
+    items=[]  # (li html, wide)
     for n,u in marquee.items():
         official=OFFICIAL_TOUR.get(n)
         logo=LOGOS.get(n)
@@ -185,15 +185,29 @@ def tours():
             # Optical balance: equal ink-box area (CCK lands at 28px tall), height capped at 56px. Scale only, aspect kept.
             # v2.1e: floor at 29px tall so the widest mark clears 28px in the 1440 slot; wide marks span 2 columns on phones (CSS).
             ar=w/h; lw=min(max(math.sqrt(LOGO_AREA*ar),29*ar),56*ar)
-            if ar>=5: extra=" tour-w5"
-            elif ar>=4: extra=" tour-w4"
+            # v2.1f: marks ≥4.5:1 take a full row below 600px (TrimBody 4.82 included so it clears 28px at 320 and the 2-up layout is the same at 320 and 390).
+            if ar>=4.5: extra=" tour-wide"
             vis=f'<div class="logo-slot"><img src="/assets/img/logos/{fn}" width="{w}" height="{h}" alt="" loading="lazy" decoding="async" style="--lw:{lw:.1f}px;--ar:{ar:.4f}"></div>'
         elif n in TEXT_ONLY or not logo:
             vis=""  # firm name already in <b>, same type as the tile; no placeholder mark
             extra=" tour-text"
         else:
             vis=f'<div class="logo-slot"><img src="/assets/img/logos/{logo}.webp" width="160" height="160" alt="" loading="lazy" decoding="async"></div>'
-        out+=f'<li class="tour{extra}"><a href="{esc(u)}" rel="noopener" target="_blank">{vis}<b>{esc(n.replace(" - "," · "))}</b><span>{ic2("orbit") if False else ic("orbit")}Open 360° tour<span class="visually-hidden"> on Google Maps (opens in a new tab)</span></span></a></li>'
+        items.append((f'<li class="tour{extra}"><a href="{esc(u)}" rel="noopener" target="_blank">{vis}<b>{esc(n.replace(" - "," · "))}</b><span>{ic2("orbit") if False else ic("orbit")}Open 360° tour<span class="visually-hidden"> on Google Maps (opens in a new tab)</span></span></a></li>', "tour-wide" in extra))
+    # v2.1f: no CSS reordering. Order the DOM so 2-up tiles pair before each full-row tile on phones;
+    # DOM order == visual order at every width. An unpaired narrow tile at the end takes the full row.
+    out=""; pend=None; held=[]
+    for li,wide in items:
+        if wide:
+            if pend is None: out+=li
+            else: held.append(li)
+        elif pend is None: pend=li
+        else:
+            out+=pend+li; pend=None
+            for h in held: out+=h
+            held=[]
+    if pend is not None: out+=pend.replace('<li class="tour','<li class="tour tour-full',1)
+    for h in held: out+=h
     out+=f'<li class="tour tour-cta"><a href="/request-your-free-gbp-audit/"><span class="noimg" aria-hidden="true">{ARW}</span><b>Your firm next?</b><span>Start with the free audit</span></a></li>'
     return f'<ul class="tours" data-rise data-stagger>{out}</ul>'
 
@@ -410,7 +424,7 @@ for s in SERVICES:
 # ================= ABOUT =================
 page("/about/","About Justify Local | Founded by Vincent Crocitto",
  "Justify Local was founded by Vincent Crocitto, a Google Product Expert and Level 10 Local Guide, to replace broken agency promises with clarity, accountability, and measurable growth.",
- phero([("Home","/"),("About","/about/")],"Founded out of frustration, run on accountability","Justify Local exists to replace confusion and short-term fixes with clarity, accountability, and measurable growth. We act as an invested partner, not a transactional vendor.",art="vinny-360-camera")+
+ phero([("Home","/"),("About","/about/")],"Founded out of frustration, run on accountability","Justify Local exists to replace confusion and short-term fixes with clarity, accountability, and measurable growth. We act as an invested partner, not a transactional vendor.")+
  f'''<section class="sec bg-mint light"><div class="wrap founder">
 <div class="f-media"><div class="f-photo" data-reveal><picture><source type="image/webp" srcset="/assets/img/vinny-360-camera-480.webp 480w, /assets/img/vinny-360-camera.webp 800w" sizes="(max-width:900px) 100vw, 560px"><img src="/assets/img/vinny-360-camera.jpg" width="800" height="800" alt="Vincent Crocitto filming a 360° Google tour in a law firm lobby" loading="lazy" decoding="async"></picture></div>
 <div class="f-float a glass-l" data-depth="1.4">{ic("badge")}<div><b>Google Product Expert</b><span>Selected by Google for mastery of its platforms, compliance, and accuracy</span></div></div>

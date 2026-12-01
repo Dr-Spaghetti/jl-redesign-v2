@@ -22,6 +22,7 @@ Logos are untouched. Preview is noindex. Do not create a new Vercel share link (
 
 ## v2.1e notes
 - `studio-360.*` (carried a "Meta AI" watermark) is deleted. Every placement and the OG card now use `vinny-360-camera` (the real JL photo already in the repo). The listing illustration's second thumbnail became a "Photos" text tile so the same photo isn't shown twice.
-- Hennessey Digital tour tile now opens the "Hennessey Digital" Google Maps listing (cid 10888819167099891350, internet marketing service, hennessey.com). The old marquee cid opened "Hennessey Studios" at the same address. Vinny should confirm which listing carries the 360° tour.
+- v2.1f: the Hennessey tour tile opens the listing that carries the tour (cid 6535640207074151789). It is labelled "Hennessey Studios" and uses that studio's official seal (see logos/SOURCES.md). The Hennessey Digital listing has no tour, so the tile no longer points to it.
 - NextLaw tile is labelled Olympia (its listing is NextLaw PLLC, 115 State Ave NE, Olympia WA).
-- Tour logos: wordmarks with aspect ≥5:1 span 2 columns below 600px (≥4:1 below 360px); heights floor at 29px in the area formula. No logo renders under 28px at 320/390/768/1024/1440.
+- Tour logos (v2.1f): below 600px the wall is strictly 2-up in DOM order, with no dense packing or `order`. Marks ≥4.5:1, the unpaired last tile and the "Your firm next?" CTA take a full row. tours() orders the DOM so pairs stay adjacent. Heights floor at 29px in the area formula, so no logo renders under 28px at 320/390/768/1024/1440.
+- v2.1f: the About hero has no photo card. Vinny's photo stays in "My story".
